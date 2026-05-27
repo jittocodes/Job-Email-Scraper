@@ -1,7 +1,7 @@
 ## 1. Project Scaffold & Infrastructure
 
 - [x] 1.1 Initialize project with `uv init` and create `pyproject.toml` with all backend dependencies (FastAPI, uvicorn, SQLAlchemy, alembic, psycopg2-binary, redis, openai, httpx, python-multipart, python-docx, pymupdf, pydantic-settings)
-- [ ] 1.2 Create `docker-compose.yml` with four services: `postgres` (postgres:15, named volume), `redis` (redis:7), `backend` (FastAPI), `frontend` (Streamlit), all on a shared `app-network`
+- [x] 1.2 Create `docker-compose.yml` with four services: `postgres` (postgres:15, named volume), `redis` (redis:7), `backend` (FastAPI), `frontend` (Streamlit), all on a shared `app-network`
 - [ ] 1.3 Write `backend/Dockerfile` using `uv pip sync uv.lock` for deterministic installs
 - [ ] 1.4 Write `frontend/Dockerfile` for Streamlit app
 - [ ] 1.5 Create `.env.example` with all required keys: `OPENAI_API_KEY`, `RAPIDAPI_KEY` (JSearch), `APOLLO_API_KEY`, `POSTGRES_URL`, `REDIS_URL`
