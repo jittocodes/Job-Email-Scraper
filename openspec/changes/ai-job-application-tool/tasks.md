@@ -14,18 +14,18 @@
 - [x] 2.2 Create SQLAlchemy models: `User`, `Resume`, `JobSearch`, `JobResult`, `HRContact`, `ColdMailDraft`, `SentMail`
 - [x] 2.3 Add `user_id` FK to all tables that will eventually be multi-user (`resumes`, `job_results`, `hr_contacts`, `cold_mail_drafts`, `sent_mails`)
 - [x] 2.4 Write initial Alembic migration creating all tables and indexes (`job_url` unique per user, email unique per user in `sent_mails`)
-- [ ] 2.5 Add startup event in FastAPI that runs `alembic upgrade head` and seeds default `User(id=1)` if not exists
-- [ ] 2.6 Verify migration runs cleanly on fresh Postgres container
+- [x] 2.5 Add startup event in FastAPI that runs `alembic upgrade head` and seeds default `User(id=1)` if not exists
+- [x] 2.6 Verify migration runs cleanly on fresh Postgres container
 
 ## 3. Resume Ingestion
 
-- [ ] 3.1 Create `backend/api/resume.py` with `POST /resume/upload` endpoint accepting PDF and DOCX files up to 5MB
-- [ ] 3.2 Implement file type and size validation; return 400 with clear error messages for invalid files
-- [ ] 3.3 Implement `backend/services/resume_parser.py` — extract raw text from PDF (PyMuPDF) and DOCX (python-docx)
-- [ ] 3.4 Implement `backend/services/profile_extractor.py` — GPT-4o call with structured JSON output (skills list, job titles, years experience, most recent title, professional summary)
-- [ ] 3.5 Implement `GET /resume/profile` endpoint to return the latest saved profile for the default user
-- [ ] 3.6 Save extracted profile (raw text + structured JSON) to `resumes` table via `POST /resume/upload`
-- [ ] 3.7 Test: upload a real PDF resume and verify all profile fields are populated in DB
+- [x] 3.1 Create `backend/api/resume.py` with `POST /resume/upload` endpoint accepting PDF and DOCX files up to 5MB
+- [x] 3.2 Implement file type and size validation; return 400 with clear error messages for invalid files
+- [x] 3.3 Implement `backend/services/resume_parser.py` — extract raw text from PDF (PyMuPDF) and DOCX (python-docx)
+- [x] 3.4 Implement `backend/services/profile_extractor.py` — GPT-4o call with structured JSON output (skills list, job titles, years experience, most recent title, professional summary)
+- [x] 3.5 Implement `GET /resume/profile` endpoint to return the latest saved profile for the default user
+- [x] 3.6 Save extracted profile (raw text + structured JSON) to `resumes` table via `POST /resume/upload`
+- [x] 3.7 Test: upload a real PDF resume and verify all profile fields are populated in DB
 
 ## 4. Job Search & Fit Scoring
 

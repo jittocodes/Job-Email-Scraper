@@ -19,7 +19,8 @@
       "PowerShell(New-Item *)",
       "Bash(git commit -m 'task 1.3-1.6: Dockerfiles, .env.example, .gitignore, config.py *)",
       "Bash(docker build *)",
-      "Bash(git commit -m 'task 1.7: app stubs, main.py, database.py, frontend app.py *)"
+      "Bash(git commit -m 'task 1.7: app stubs, main.py, database.py, frontend app.py *)",
+      "Bash(git commit -m 'task 2.5-3.7: DB startup init, resume ingestion pipeline *)"
     ]
   }
 }
