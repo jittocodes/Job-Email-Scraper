@@ -6,7 +6,7 @@
 - [x] 1.4 Write `frontend/Dockerfile` for Streamlit app
 - [x] 1.5 Create `.env.example` with all required keys: `OPENAI_API_KEY`, `RAPIDAPI_KEY` (JSearch), `APOLLO_API_KEY`, `POSTGRES_URL`, `REDIS_URL`
 - [x] 1.6 Create `backend/core/config.py` using pydantic-settings to load and validate env vars on startup
-- [ ] 1.7 Verify `docker compose up --build` starts all four containers without errors
+- [x] 1.7 Verify `docker compose up --build` starts all four containers without errors
 
 ## 2. Database Schema & Migrations
 
