@@ -29,13 +29,13 @@
 
 ## 4. Job Search & Fit Scoring
 
-- [ ] 4.1 Create `backend/services/job_sources/jsearch.py` — query JSearch RapidAPI with `date_posted=3days`, return list of job dicts (title, company, url, description, location, salary, posted_at)
-- [ ] 4.2 Create `backend/services/job_sources/remotive.py` — query Remotive API, filter to last 48 hours, return same job dict format
-- [ ] 4.3 Create `backend/services/job_scorer.py` — async concurrent GPT-4o-mini scoring: send resume JSON + job description, receive `{score: int, reason: str}` per job
-- [ ] 4.4 Create `backend/services/job_search.py` — orchestrate: fetch 50 from JSearch + Remotive, deduplicate by URL, exclude applied URLs (DB lookup), score concurrently, sort by score, bucket into H/M/L tiers of 10
-- [ ] 4.5 Create `backend/api/jobs.py` with `POST /jobs/search` endpoint (triggers search, saves results to `job_results` table, caches in Redis 2hr, returns 30 results)
-- [ ] 4.6 Create `GET /jobs/results` endpoint returning latest cached results for the default user
-- [ ] 4.7 Test: run a search for "data engineer" + "ai engineer", verify 30 results returned with scores and tier labels, all posted within 48 hours
+- [x] 4.1 Create `backend/services/job_sources/jsearch.py` — query JSearch RapidAPI with `date_posted=3days`, return list of job dicts (title, company, url, description, location, salary, posted_at)
+- [x] 4.2 Create `backend/services/job_sources/remotive.py` — query Remotive API, filter to last 48 hours, return same job dict format
+- [x] 4.3 Create `backend/services/job_scorer.py` — async concurrent GPT-4o-mini scoring: send resume JSON + job description, receive `{score: int, reason: str}` per job
+- [x] 4.4 Create `backend/services/job_search.py` — orchestrate: fetch 50 from JSearch + Remotive, deduplicate by URL, exclude applied URLs (DB lookup), score concurrently, sort by score, bucket into H/M/L tiers of 10
+- [x] 4.5 Create `backend/api/jobs.py` with `POST /jobs/search` endpoint (triggers search, saves results to `job_results` table, caches in Redis 2hr, returns 30 results)
+- [x] 4.6 Create `GET /jobs/results` endpoint returning latest cached results for the default user
+- [x] 4.7 Test: run a search for "data engineer" + "ai engineer", verify 30 results returned with scores and tier labels, all posted within 48 hours
 
 ## 5. Applied Jobs Tracking
 
