@@ -39,30 +39,30 @@
 
 ## 5. Applied Jobs Tracking
 
-- [ ] 5.1 Create `PATCH /jobs/{job_result_id}/apply` endpoint — sets `is_applied=true`, `applied_at=now()` in `job_results`
-- [ ] 5.2 Add applied URL set to Redis cache so exclusion check is O(1) without repeated DB queries during a search session
-- [ ] 5.3 Create `GET /jobs/applied` endpoint returning all applied jobs (title, company, url, fit_tier, applied_at) ordered by applied_at DESC
-- [ ] 5.4 Test: apply to a job, run a new search, verify the applied job URL does not reappear in any tier
+- [x] 5.1 Create `PATCH /jobs/{job_result_id}/apply` endpoint — sets `is_applied=true`, `applied_at=now()` in `job_results`
+- [x] 5.2 Add applied URL set to Redis cache so exclusion check is O(1) without repeated DB queries during a search session
+- [x] 5.3 Create `GET /jobs/applied` endpoint returning all applied jobs (title, company, url, fit_tier, applied_at) ordered by applied_at DESC
+- [x] 5.4 Test: apply to a job, run a new search, verify the applied job URL does not reappear in any tier
 
 ## 6. Cold Mail Contact Discovery
 
-- [ ] 6.1 Create `backend/services/apollo.py` — query Apollo.io People Search API for a company name, filter by HR/recruiting title keywords, return list of contact dicts (name, title, email, linkedin_url)
-- [ ] 6.2 Add Redis caching for Apollo results (key: `apollo:{company_name_lower}`, TTL: 24hr)
-- [ ] 6.3 Create `backend/services/contact_filter.py` — exclude contacts whose email exists in `sent_mails` for the current user
-- [ ] 6.4 Create `backend/api/coldmail.py` with `POST /coldmail/discover` endpoint — accepts `{company_name, job_result_id (optional)}`, runs Apollo + filter, saves to `hr_contacts` table, returns contact list
-- [ ] 6.5 Test: discover contacts for a real company, verify at least 5 contacts returned with emails; verify a previously sent contact does not appear
+- [x] 6.1 Create `backend/services/apollo.py` — query Apollo.io People Search API for a company name, filter by HR/recruiting title keywords, return list of contact dicts (name, title, email, linkedin_url)
+- [x] 6.2 Add Redis caching for Apollo results (key: `apollo:{company_name_lower}`, TTL: 24hr)
+- [x] 6.3 Create `backend/services/contact_filter.py` — exclude contacts whose email exists in `sent_mails` for the current user
+- [x] 6.4 Create `backend/api/coldmail.py` with `POST /coldmail/discover` endpoint — accepts `{company_name, job_result_id (optional)}`, runs Apollo + filter, saves to `hr_contacts` table, returns contact list
+- [x] 6.5 Test: discover contacts for a real company, verify at least 5 contacts returned with emails; verify a previously sent contact does not appear
 
 ## 7. Cold Email Draft Generation
 
-- [ ] 7.1 Create `backend/services/email_drafter.py` — GPT-4o prompt with two branches: (a) job-linked: resume profile + job description + HR name/title → personalized draft; (b) direct: resume profile + HR name/title + company → open-application draft
-- [ ] 7.2 Create `POST /coldmail/draft` endpoint — accepts `{hr_contact_id, job_result_id (optional)}`, generates draft, saves to `cold_mail_drafts` (overwriting if exists for same user+contact), returns `{subject, body}`
-- [ ] 7.3 Test: generate a job-linked draft and verify it references the job title; generate a direct draft and verify it is general/open-application style
+- [x] 7.1 Create `backend/services/email_drafter.py` — GPT-4o prompt with two branches: (a) job-linked: resume profile + job description + HR name/title → personalized draft; (b) direct: resume profile + HR name/title + company → open-application draft
+- [x] 7.2 Create `POST /coldmail/draft` endpoint — accepts `{hr_contact_id, job_result_id (optional)}`, generates draft, saves to `cold_mail_drafts` (overwriting if exists for same user+contact), returns `{subject, body}`
+- [x] 7.3 Test: generate a job-linked draft and verify it references the job title; generate a direct draft and verify it is general/open-application style
 
 ## 8. Sent Mail Tracking
 
-- [ ] 8.1 Create `PATCH /coldmail/{hr_contact_id}/sent` endpoint — inserts row into `sent_mails` with `hr_contact_id`, `cold_mail_draft_id`, `sent_at`, `user_id`
-- [ ] 8.2 Create `GET /coldmail/sent` endpoint returning all sent mail entries (contact name, title, company, email, draft subject, sent_at) ordered by sent_at DESC
-- [ ] 8.3 Test: mark a contact as sent, run discovery for same company, verify that contact does not appear in new results
+- [x] 8.1 Create `PATCH /coldmail/{hr_contact_id}/sent` endpoint — inserts row into `sent_mails` with `hr_contact_id`, `cold_mail_draft_id`, `sent_at`, `user_id`
+- [x] 8.2 Create `GET /coldmail/sent` endpoint returning all sent mail entries (contact name, title, company, email, draft subject, sent_at) ordered by sent_at DESC
+- [x] 8.3 Test: mark a contact as sent, run discovery for same company, verify that contact does not appear in new results
 
 ## 9. Streamlit Frontend
 
