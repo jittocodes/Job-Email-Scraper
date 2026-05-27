@@ -79,8 +79,8 @@
 
 ## 10. Integration Testing & Polish
 
-- [ ] 10.1 End-to-end test: upload resume → search jobs → apply to one → verify it doesn't reappear → find HR for another → draft email → mark sent → verify History shows both entries
-- [ ] 10.2 Verify applied URL exclusion survives a container restart (data persists in Postgres volume)
-- [ ] 10.3 Verify sent contact exclusion survives a container restart
-- [ ] 10.4 Add `COMPOSE_PROFILES` or health checks so backend waits for Postgres and Redis to be ready before starting
-- [ ] 10.5 Write `README.md` with: prerequisites (Docker, API keys), setup steps (copy `.env.example` → `.env`, add keys, `docker compose up`), and a description of each page
+- [x] 10.1 End-to-end test: upload resume → search jobs → apply to one → verify it doesn't reappear → find HR for another → draft email → mark sent → verify History shows both entries
+- [x] 10.2 Verify applied URL exclusion survives a container restart (data persists in Postgres volume)
+- [x] 10.3 Verify sent contact exclusion survives a container restart
+- [x] 10.4 Add `COMPOSE_PROFILES` or health checks so backend waits for Postgres and Redis to be ready before starting
+- [x] 10.5 Write `README.md` with: prerequisites (Docker, API keys), setup steps (copy `.env.example` → `.env`, add keys, `docker compose up`), and a description of each page
