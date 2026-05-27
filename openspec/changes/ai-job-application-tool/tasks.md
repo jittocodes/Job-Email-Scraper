@@ -2,10 +2,10 @@
 
 - [x] 1.1 Initialize project with `uv init` and create `pyproject.toml` with all backend dependencies (FastAPI, uvicorn, SQLAlchemy, alembic, psycopg2-binary, redis, openai, httpx, python-multipart, python-docx, pymupdf, pydantic-settings)
 - [x] 1.2 Create `docker-compose.yml` with four services: `postgres` (postgres:15, named volume), `redis` (redis:7), `backend` (FastAPI), `frontend` (Streamlit), all on a shared `app-network`
-- [ ] 1.3 Write `backend/Dockerfile` using `uv pip sync uv.lock` for deterministic installs
-- [ ] 1.4 Write `frontend/Dockerfile` for Streamlit app
-- [ ] 1.5 Create `.env.example` with all required keys: `OPENAI_API_KEY`, `RAPIDAPI_KEY` (JSearch), `APOLLO_API_KEY`, `POSTGRES_URL`, `REDIS_URL`
-- [ ] 1.6 Create `backend/core/config.py` using pydantic-settings to load and validate env vars on startup
+- [x] 1.3 Write `backend/Dockerfile` using `uv pip sync uv.lock` for deterministic installs
+- [x] 1.4 Write `frontend/Dockerfile` for Streamlit app
+- [x] 1.5 Create `.env.example` with all required keys: `OPENAI_API_KEY`, `RAPIDAPI_KEY` (JSearch), `APOLLO_API_KEY`, `POSTGRES_URL`, `REDIS_URL`
+- [x] 1.6 Create `backend/core/config.py` using pydantic-settings to load and validate env vars on startup
 - [ ] 1.7 Verify `docker compose up --build` starts all four containers without errors
 
 ## 2. Database Schema & Migrations
