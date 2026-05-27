@@ -10,10 +10,10 @@
 
 ## 2. Database Schema & Migrations
 
-- [ ] 2.1 Initialize Alembic in `backend/` with `alembic init alembic`
-- [ ] 2.2 Create SQLAlchemy models: `User`, `Resume`, `JobSearch`, `JobResult`, `HRContact`, `ColdMailDraft`, `SentMail`
-- [ ] 2.3 Add `user_id` FK to all tables that will eventually be multi-user (`resumes`, `job_results`, `hr_contacts`, `cold_mail_drafts`, `sent_mails`)
-- [ ] 2.4 Write initial Alembic migration creating all tables and indexes (`job_url` unique per user, email unique per user in `sent_mails`)
+- [x] 2.1 Initialize Alembic in `backend/` with `alembic init alembic`
+- [x] 2.2 Create SQLAlchemy models: `User`, `Resume`, `JobSearch`, `JobResult`, `HRContact`, `ColdMailDraft`, `SentMail`
+- [x] 2.3 Add `user_id` FK to all tables that will eventually be multi-user (`resumes`, `job_results`, `hr_contacts`, `cold_mail_drafts`, `sent_mails`)
+- [x] 2.4 Write initial Alembic migration creating all tables and indexes (`job_url` unique per user, email unique per user in `sent_mails`)
 - [ ] 2.5 Add startup event in FastAPI that runs `alembic upgrade head` and seeds default `User(id=1)` if not exists
 - [ ] 2.6 Verify migration runs cleanly on fresh Postgres container
 

@@ -10,9 +10,11 @@ class Settings(BaseSettings):
     )
 
     # ── External API Keys ──────────────────────────────────────────────
-    openai_api_key: str
-    rapidapi_key: str
-    apollo_api_key: str
+    # Optional at load time so migrations/tests work without keys.
+    # Services validate these are non-empty before making API calls.
+    openai_api_key: str = ""
+    rapidapi_key: str = ""
+    apollo_api_key: str = ""
 
     # ── Database & Cache ───────────────────────────────────────────────
     postgres_url: str = "postgresql://autoapply:autoapply@postgres:5432/autoapply"
