@@ -66,16 +66,16 @@
 
 ## 9. Streamlit Frontend
 
-- [ ] 9.1 Scaffold multi-page Streamlit app: `pages/1_Profile.py`, `pages/2_Job_Search.py`, `pages/3_Cold_Mail.py`, `pages/4_History.py`
-- [ ] 9.2 Create `frontend/api_client.py` — thin HTTP client (httpx) wrapping all backend endpoints
-- [ ] 9.3 Build Profile page: file uploader, call `POST /resume/upload`, display extracted skills grid, job titles, years experience, summary
-- [ ] 9.4 Build Job Search page: "Search Jobs" button (calls `POST /jobs/search` with loading spinner), render 3 tier sections (High/Medium/Low), each job as a card with title, company, location, score, reason, posting date, job link, "Applied ✓" button, "Find HR →" button
-- [ ] 9.5 Wire "Applied ✓" button to call `PATCH /jobs/{id}/apply` and update card state immediately
-- [ ] 9.6 Build Cold Mail page: company name input + "Find Contacts" button, contact cards with name/title/email/"Draft Email"/"Mark Sent ✓", draft display with editable subject + body + "Copy to Clipboard"
-- [ ] 9.7 Wire "Find HR →" from job card to navigate to Cold Mail page with company name and job_result_id pre-populated in session state
-- [ ] 9.8 Wire "Mark Sent ✓" button to call `PATCH /coldmail/{id}/sent` and disable the button immediately
-- [ ] 9.9 Build History page: two sections — Applied Jobs (table: title, company, tier, applied_at, link) and Sent Mails (table: contact name, company, subject, sent_at); empty states for both
-- [ ] 9.10 Add "Copy to Clipboard" functionality using `pyperclip` or Streamlit `st.code` block with copy button
+- [x] 9.1 Scaffold multi-page Streamlit app: `pages/1_Profile.py`, `pages/2_Job_Search.py`, `pages/3_Cold_Mail.py`, `pages/4_History.py`
+- [x] 9.2 Create `frontend/api_client.py` — thin HTTP client (httpx) wrapping all backend endpoints
+- [x] 9.3 Build Profile page: file uploader, call `POST /resume/upload`, display extracted skills grid, job titles, years experience, summary
+- [x] 9.4 Build Job Search page: "Search Jobs" button (calls `POST /jobs/search` with loading spinner), render 3 tier sections (High/Medium/Low), each job as a card with title, company, location, score, reason, posting date, job link, "Applied ✓" button, "Find HR →" button
+- [x] 9.5 Wire "Applied ✓" button to call `PATCH /jobs/{id}/apply` and update card state immediately
+- [x] 9.6 Build Cold Mail page: company name input + "Find Contacts" button, contact cards with name/title/email/"Draft Email"/"Mark Sent ✓", draft display with editable subject + body + "Copy to Clipboard"
+- [x] 9.7 Wire "Find HR →" from job card to navigate to Cold Mail page with company name and job_result_id pre-populated in session state
+- [x] 9.8 Wire "Mark Sent ✓" button to call `PATCH /coldmail/{id}/sent` and disable the button immediately
+- [x] 9.9 Build History page: two sections — Applied Jobs (table: title, company, tier, applied_at, link) and Sent Mails (table: contact name, company, subject, sent_at); empty states for both
+- [x] 9.10 Add "Copy to Clipboard" functionality using `pyperclip` or Streamlit `st.code` block with copy button
 
 ## 10. Integration Testing & Polish
 

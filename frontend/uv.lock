@@ -54,6 +54,7 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "httpx" },
+    { name = "pandas" },
     { name = "pyperclip" },
     { name = "streamlit" },
 ]
@@ -61,6 +62,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.28.0" },
+    { name = "pandas", specifier = ">=2.2.0" },
     { name = "pyperclip", specifier = ">=1.9.0" },
     { name = "streamlit", specifier = ">=1.41.0" },
 ]
